@@ -1,0 +1,298 @@
+/* ==========================================================================
+   "Book a trial" / enquiry form: card, progress bar, fields and the custom
+   dropdown (FormSelect.jsx). Loaded after SolutionsSite.css so it wins.
+   ========================================================================== */
+
+/* ---------- card ---------- */
+.sl-site .sl-form-card,
+.sl-site .sl-pilot .sl-form-card {
+  position: relative;
+  padding: calc(40 * var(--u)) calc(42 * var(--u)) calc(34 * var(--u));
+  border-radius: calc(30 * var(--u));
+  background: linear-gradient(180deg, #fcfcf8 0%, #f4f4ee 100%);
+  box-shadow:
+    0 calc(1 * var(--u)) 0 #ffffffcc inset,
+    0 0 0 1px #ffffff14,
+    0 calc(30 * var(--u)) calc(80 * var(--u)) #0000006b,
+    0 calc(8 * var(--u)) calc(24 * var(--u)) #0000003d;
+}
+
+/* ---------- progress: label on top, two bars below ---------- */
+.sl-site .sl-progress,
+.sl-site .sl-pilot .sl-progress {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(6 * var(--u)) calc(8 * var(--u));
+  margin-bottom: calc(26 * var(--u));
+  font-size: calc(11 * var(--u));
+  letter-spacing: 0.16em;
+  color: #6b6d76;
+}
+.sl-site .sl-progress span {
+  grid-column: 1 / -1;
+}
+.sl-site .sl-progress i {
+  height: calc(5 * var(--u));
+  border-radius: calc(3 * var(--u));
+  background: #10131c17;
+  overflow: hidden;
+}
+.sl-site .sl-progress i.sl-on {
+  background: linear-gradient(90deg, #ff6b4a, #ff8a63);
+}
+
+.sl-site .sl-form-card h3,
+.sl-site .sl-pilot .sl-form-card h3 {
+  font-size: calc(28 * var(--u));
+  letter-spacing: -0.045em;
+  margin: 0 0 calc(24 * var(--u));
+}
+
+/* ---------- fields ---------- */
+.sl-site .sl-fields,
+.sl-site .sl-pilot .sl-fields {
+  gap: calc(18 * var(--u));
+}
+.sl-site .sl-field,
+.sl-site .sl-pilot .sl-field {
+  gap: calc(8 * var(--u));
+}
+.sl-site .sl-field label {
+  font-size: calc(12.5 * var(--u));
+  letter-spacing: -0.005em;
+  color: #10131c;
+}
+
+.sl-site .sl-field input,
+.sl-site .sl-field textarea,
+.sl-site .sl-pilot .sl-field input {
+  min-height: calc(48 * var(--u));
+  padding: calc(12 * var(--u)) calc(15 * var(--u));
+  border-radius: calc(13 * var(--u));
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1px #10131c26,
+    0 calc(1 * var(--u)) calc(2 * var(--u)) #10131c0a;
+  transition: box-shadow 0.18s ease;
+}
+.sl-site .sl-pilot .sl-field textarea {
+  min-height: calc(84 * var(--u));
+  padding: calc(12 * var(--u)) calc(15 * var(--u));
+  border-radius: calc(13 * var(--u));
+}
+.sl-site .sl-field input::placeholder,
+.sl-site .sl-field textarea::placeholder {
+  color: #9a9ca5;
+}
+.sl-site .sl-field input:hover,
+.sl-site .sl-field textarea:hover {
+  box-shadow:
+    inset 0 0 0 1px #10131c59,
+    0 calc(1 * var(--u)) calc(2 * var(--u)) #10131c0a;
+}
+.sl-site .sl-field input:focus,
+.sl-site .sl-field textarea:focus {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 calc(1.5 * var(--u)) #6c63ff,
+    0 0 0 calc(4 * var(--u)) #6c63ff29;
+}
+.sl-site .sl-field.sl-bad input,
+.sl-site .sl-field.sl-bad textarea {
+  box-shadow:
+    inset 0 0 0 calc(1.5 * var(--u)) #c93a1c,
+    0 0 0 calc(4 * var(--u)) #c93a1c1f;
+}
+.sl-site .sl-err {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  font-size: calc(12 * var(--u));
+}
+.sl-site .sl-err::before {
+  content: "";
+  width: calc(6 * var(--u));
+  height: calc(6 * var(--u));
+  border-radius: 50%;
+  background: #c93a1c;
+  flex: none;
+}
+
+/* ---------- custom dropdown ---------- */
+.sl-site .sl-select {
+  position: relative;
+}
+.sl-site .sl-select-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(10 * var(--u));
+  width: 100%;
+  min-height: calc(48 * var(--u));
+  padding: 0 calc(15 * var(--u));
+  border: 0;
+  border-radius: calc(13 * var(--u));
+  background: #fff;
+  color: #10131c;
+  font-family: inherit;
+  font-size: calc(15 * var(--u));
+  text-align: left;
+  cursor: pointer;
+  box-shadow:
+    inset 0 0 0 1px #10131c26,
+    0 calc(1 * var(--u)) calc(2 * var(--u)) #10131c0a;
+  transition: box-shadow 0.18s ease;
+}
+.sl-site .sl-select-btn[data-placeholder="true"] > span {
+  color: #6b6d76;
+}
+.sl-site .sl-select-btn:hover {
+  box-shadow:
+    inset 0 0 0 1px #10131c59,
+    0 calc(1 * var(--u)) calc(2 * var(--u)) #10131c0a;
+}
+.sl-site .sl-select-btn:focus-visible,
+.sl-site .sl-select[data-open="true"] .sl-select-btn {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 calc(1.5 * var(--u)) #6c63ff,
+    0 0 0 calc(4 * var(--u)) #6c63ff29;
+}
+.sl-site .sl-field.sl-bad .sl-select-btn {
+  box-shadow:
+    inset 0 0 0 calc(1.5 * var(--u)) #c93a1c,
+    0 0 0 calc(4 * var(--u)) #c93a1c1f;
+}
+.sl-site .sl-select-chevron {
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  flex: none;
+  fill: none;
+  stroke: #5d5f67;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+.sl-site .sl-select[data-open="true"] .sl-select-chevron {
+  transform: rotate(180deg);
+}
+
+.sl-site .sl-select-menu {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 8 * var(--u));
+  left: 0;
+  right: 0;
+  max-height: calc(340 * var(--u));
+  overflow-y: auto;
+  margin: 0;
+  padding: calc(6 * var(--u));
+  list-style: none;
+  border-radius: calc(16 * var(--u));
+  background: #fff;
+  box-shadow:
+    0 0 0 1px #10131c14,
+    0 calc(22 * var(--u)) calc(50 * var(--u)) #10131c38,
+    0 calc(4 * var(--u)) calc(12 * var(--u)) #10131c1a;
+  transform-origin: top center;
+  animation: sl-select-pop 0.16s ease-out;
+  scrollbar-width: thin;
+  scrollbar-color: #10131c33 transparent;
+}
+.sl-site .sl-select[data-up="true"] .sl-select-menu {
+  top: auto;
+  bottom: calc(100% + 8 * var(--u));
+  transform-origin: bottom center;
+}
+.sl-site .sl-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(10 * var(--u));
+  min-height: calc(42 * var(--u));
+  padding: 0 calc(12 * var(--u));
+  border-radius: calc(10 * var(--u));
+  color: #10131c;
+  font-size: calc(14.5 * var(--u));
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease;
+}
+.sl-site .sl-select-option.is-active {
+  background: #f0f0ea;
+}
+.sl-site .sl-select-option.is-placeholder {
+  color: #8a8c92;
+  font-weight: 500;
+}
+.sl-site .sl-select-option.is-selected {
+  background: #10131c;
+  color: #d7ff5f;
+}
+.sl-site .sl-select-option svg {
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@keyframes sl-select-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sl-site .sl-select-menu {
+    animation: none;
+  }
+}
+
+/* ---------- checkbox pills, actions, privacy ---------- */
+.sl-site .sl-check {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #10131c26;
+}
+.sl-site .sl-check:hover {
+  box-shadow: inset 0 0 0 1px #10131c59;
+}
+.sl-site .sl-check.sl-on {
+  box-shadow: none;
+}
+.sl-site .sl-check:focus-within {
+  outline: calc(2 * var(--u)) solid #6c63ff;
+}
+.sl-site .sl-form-actions,
+.sl-site .sl-pilot .sl-form-actions {
+  margin-top: calc(28 * var(--u));
+}
+.sl-site .sl-privacy,
+.sl-site .sl-pilot .sl-privacy {
+  margin-top: calc(18 * var(--u));
+  padding-top: calc(16 * var(--u));
+  border-top: 1px solid #10131c14;
+  line-height: 1.5;
+}
+
+/* ---------- phones ---------- */
+@media (width<=700px) {
+  .sl-site .sl-form-card,
+  .sl-site .sl-pilot .sl-form-card {
+    padding: 26px 20px 22px;
+    border-radius: 24px;
+  }
+  .sl-site .sl-form-card h3,
+  .sl-site .sl-pilot .sl-form-card h3 {
+    font-size: 24px;
+  }
+}
