@@ -39,7 +39,9 @@ jobs:
         run: npm ci
 
       - name: Build
-        run: npm run build
+        run: npm run build:pages
+        env:
+          BASE_PATH: /bubbl-website-rebuild/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

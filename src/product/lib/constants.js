@@ -139,19 +139,19 @@ export const STAKEHOLDERS = [
 export const INDUSTRIES = [
   {
     name: "Manufacturing",
-    video: "/product/videos/industry-manufacturing.mp4",
+    video: `${import.meta.env.BASE_URL}product/videos/industry-manufacturing.mp4`,
   },
   {
     name: "Logistics",
-    video: "/product/videos/industry-logistics.mp4",
+    video: `${import.meta.env.BASE_URL}product/videos/industry-logistics.mp4`,
   },
   {
     name: "Healthcare",
-    video: "/product/videos/industry-healthcare.mp4",
+    video: `${import.meta.env.BASE_URL}product/videos/industry-healthcare.mp4`,
   },
   {
     name: "Staffing / facilities",
-    video: "/product/videos/industry-staffing.mp4",
+    video: `${import.meta.env.BASE_URL}product/videos/industry-staffing.mp4`,
   },
 ];
 export const METRICS = [

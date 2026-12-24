@@ -127,7 +127,10 @@ const router = createBrowserRouter([
       },
     ],
   },
-]);
+], {
+    basename: import.meta.env.BASE_URL.replace(/\/$/, ""),
+  },
+);
 
 export default function App() {
   return <RouterProvider router={router} />;

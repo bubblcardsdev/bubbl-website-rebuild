@@ -9288,18 +9288,20 @@ function re() {
 	});
 }
 // src/legacy-home/routerShim.jsx
-function x({ to: e, children: t, onClick: n, ...r }) {
+var x = "/".replace(/\/$/, ""), ie = (e) => /^(https?:|mailto:|tel:|#)/.test(e) || !e.startsWith("/") ? e : x + e;
+function S({ to: e, children: t, onClick: n, ...r }) {
+	let i = ie(e);
 	return /* @__PURE__ */ (0, u.jsx)("a", {
-		href: e,
+		href: i,
 		onClick: (t) => {
-			n?.(t), t.defaultPrevented || t.button !== 0 || t.metaKey || t.ctrlKey || t.shiftKey || r.target || /^(https?:|mailto:|tel:)/.test(e) || (t.preventDefault(), window.history.pushState({}, "", e), window.dispatchEvent(new PopStateEvent("popstate")), e.includes("#") || window.scrollTo(0, 0));
+			n?.(t), t.defaultPrevented || t.button !== 0 || t.metaKey || t.ctrlKey || t.shiftKey || r.target || /^(https?:|mailto:|tel:)/.test(e) || (t.preventDefault(), window.history.pushState({}, "", i), window.dispatchEvent(new PopStateEvent("popstate")), e.includes("#") || window.scrollTo(0, 0));
 		},
 		...r,
 		children: t
 	});
 }
 // src/product/components/ui/Button.jsx
-function ie({ children: e, href: t = "#pilot", secondary: n = !1, splitHover: r = !1 }) {
+function ae({ children: e, href: t = "#pilot", secondary: n = !1, splitHover: r = !1 }) {
 	let i = [
 		"pp-button",
 		n ? "pp-button-secondary" : "",
@@ -9308,7 +9310,7 @@ function ie({ children: e, href: t = "#pilot", secondary: n = !1, splitHover: r 
 		"aria-hidden": "true",
 		children: "↗"
 	})] });
-	return t.startsWith("/") ? /* @__PURE__ */ (0, u.jsx)(x, {
+	return t.startsWith("/") ? /* @__PURE__ */ (0, u.jsx)(S, {
 		className: i,
 		to: t,
 		children: a
@@ -9319,7 +9321,7 @@ function ie({ children: e, href: t = "#pilot", secondary: n = !1, splitHover: r 
 	});
 }
 // src/product/components/ui/Scene.jsx
-function S({ className: e, id: t, tone: n, scroll: r, phases: i, visible: a = !1, style: o = ee, children: s }) {
+function oe({ className: e, id: t, tone: n, scroll: r, phases: i, visible: a = !1, style: o = ee, children: s }) {
 	return /* @__PURE__ */ (0, u.jsx)("section", {
 		className: `pp-scene pp-scene-${n} ${e}`,
 		id: t,
@@ -9332,8 +9334,8 @@ function S({ className: e, id: t, tone: n, scroll: r, phases: i, visible: a = !1
 	});
 }
 // src/product/components/sections/HeroSection.jsx
-function ae() {
-	return /* @__PURE__ */ (0, u.jsx)(S, {
+function se() {
+	return /* @__PURE__ */ (0, u.jsx)(oe, {
 		className: "pp-hero",
 		tone: "dark",
 		scroll: "pinned",
@@ -9372,11 +9374,11 @@ function ae() {
 						/* @__PURE__ */ (0, u.jsx)("p", { children: "Bubbl turns every workforce tap into clean data that is ready for payroll, without storing biometrics or replacing your existing HRMS." }),
 						/* @__PURE__ */ (0, u.jsxs)("div", {
 							className: "pp-hero-actions",
-							children: [/* @__PURE__ */ (0, u.jsx)(ie, {
+							children: [/* @__PURE__ */ (0, u.jsx)(ae, {
 								href: "#pilot",
 								splitHover: !0,
 								children: "Book a Design Partner Pilot"
-							}), /* @__PURE__ */ (0, u.jsx)(ie, {
+							}), /* @__PURE__ */ (0, u.jsx)(ae, {
 								href: "#proof",
 								secondary: !0,
 								splitHover: !0,
@@ -9393,7 +9395,7 @@ function ae() {
 	});
 }
 // src/product/components/illustrations/WorkforceCredential.jsx
-function oe() {
+function ce() {
 	return /* @__PURE__ */ (0, u.jsxs)("article", {
 		className: "pp-clean-record",
 		children: [
@@ -9413,8 +9415,8 @@ function oe() {
 	});
 }
 // src/product/components/sections/ProblemSection.jsx
-function se() {
-	return /* @__PURE__ */ (0, u.jsx)(S, {
+function le() {
+	return /* @__PURE__ */ (0, u.jsx)(oe, {
 		className: "pp-problem",
 		id: "product",
 		tone: "light",
@@ -9452,14 +9454,14 @@ function se() {
 							/* @__PURE__ */ (0, u.jsx)("h3", { children: e.title }),
 							/* @__PURE__ */ (0, u.jsx)("p", { children: e.text })
 						]
-					}, e.title)), /* @__PURE__ */ (0, u.jsx)(oe, {})]
+					}, e.title)), /* @__PURE__ */ (0, u.jsx)(ce, {})]
 				})]
 			}), /* @__PURE__ */ (0, u.jsx)("div", { className: "pp-flow-trail pp-trail-problem" })]
 		})
 	});
 }
 // src/product/components/illustrations/WorkflowIcons.jsx
-function ce() {
+function ue() {
 	return /* @__PURE__ */ (0, u.jsxs)("svg", {
 		className: "pp-workflow-icon-svg",
 		viewBox: "0 0 170 142",
@@ -9585,7 +9587,7 @@ function ce() {
 		]
 	});
 }
-function le() {
+function de() {
 	return /* @__PURE__ */ (0, u.jsxs)("svg", {
 		className: "pp-workflow-icon-svg",
 		viewBox: "0 0 170 142",
@@ -9729,7 +9731,7 @@ function le() {
 		]
 	});
 }
-function ue() {
+function fe() {
 	return /* @__PURE__ */ (0, u.jsxs)("svg", {
 		className: "pp-workflow-icon-svg",
 		viewBox: "0 0 170 142",
@@ -9876,7 +9878,7 @@ function ue() {
 		]
 	});
 }
-function de() {
+function pe() {
 	return /* @__PURE__ */ (0, u.jsxs)("svg", {
 		className: "pp-workflow-icon-svg",
 		viewBox: "0 0 170 142",
@@ -9971,7 +9973,7 @@ function de() {
 		]
 	});
 }
-function fe() {
+function me() {
 	return /* @__PURE__ */ (0, u.jsxs)("svg", {
 		className: "pp-workflow-icon-svg",
 		viewBox: "0 0 170 142",
@@ -10139,7 +10141,7 @@ function fe() {
 		]
 	});
 }
-function pe() {
+function he() {
 	return /* @__PURE__ */ (0, u.jsxs)("svg", {
 		className: "pp-workflow-icon-svg",
 		viewBox: "0 0 170 142",
@@ -10263,17 +10265,17 @@ function pe() {
 		]
 	});
 }
-var me = [
-	ce,
-	le,
+var ge = [
 	ue,
 	de,
 	fe,
-	pe
+	pe,
+	me,
+	he
 ];
 // src/product/components/sections/WorkflowSection.jsx
-function he() {
-	return /* @__PURE__ */ (0, u.jsx)(S, {
+function _e() {
+	return /* @__PURE__ */ (0, u.jsx)(oe, {
 		className: "pp-workflow-section",
 		id: "workflow",
 		tone: "dark",
@@ -10294,7 +10296,7 @@ function he() {
 					children: /* @__PURE__ */ (0, u.jsx)("div", {
 						className: "pp-workflow-track",
 						children: g.map((e, t) => {
-							let n = me[t];
+							let n = ge[t];
 							return /* @__PURE__ */ (0, u.jsxs)("article", {
 								className: `pp-workflow-card pp-workflow-${t + 1}`,
 								style: b({ "--i": t }),
@@ -10319,11 +10321,11 @@ function he() {
 	});
 }
 // src/product/components/sections/ProductSection.jsx
-function ge() {
-	return /* @__PURE__ */ (0, u.jsxs)(u.Fragment, { children: [/* @__PURE__ */ (0, u.jsx)(se, {}), /* @__PURE__ */ (0, u.jsx)(he, {})] });
+function ve() {
+	return /* @__PURE__ */ (0, u.jsxs)(u.Fragment, { children: [/* @__PURE__ */ (0, u.jsx)(le, {}), /* @__PURE__ */ (0, u.jsx)(_e, {})] });
 }
 // src/product/components/illustrations/RoleIcons.jsx
-function _e() {
+function ye() {
 	return /* @__PURE__ */ (0, u.jsxs)("svg", {
 		className: "pp-role-icon-svg",
 		viewBox: "0 0 220 190",
@@ -10514,7 +10516,7 @@ function _e() {
 		]
 	});
 }
-function ve() {
+function be() {
 	return /* @__PURE__ */ (0, u.jsxs)("svg", {
 		className: "pp-role-icon-svg",
 		viewBox: "0 0 220 190",
@@ -10671,7 +10673,7 @@ function ve() {
 		]
 	});
 }
-function ye() {
+function xe() {
 	return /* @__PURE__ */ (0, u.jsxs)("svg", {
 		className: "pp-role-icon-svg",
 		viewBox: "0 0 220 190",
@@ -10845,7 +10847,7 @@ function ye() {
 		]
 	});
 }
-function be() {
+function Se() {
 	return /* @__PURE__ */ (0, u.jsxs)("svg", {
 		className: "pp-role-icon-svg",
 		viewBox: "0 0 220 190",
@@ -11026,22 +11028,22 @@ function be() {
 		]
 	});
 }
-var xe = [
-	_e,
-	ve,
+var Ce = [
 	ye,
-	be
+	be,
+	xe,
+	Se
 ];
 // src/product/components/ui/SectionHeading.jsx
-function Se({ eyebrow: e, title: t, children: n }) {
+function we({ eyebrow: e, title: t, children: n }) {
 	return /* @__PURE__ */ (0, u.jsxs)(u.Fragment, { children: [/* @__PURE__ */ (0, u.jsxs)("div", { children: [/* @__PURE__ */ (0, u.jsx)("p", {
 		className: "pp-eyebrow",
 		children: e
 	}), /* @__PURE__ */ (0, u.jsx)("h2", { children: t })] }), n ? /* @__PURE__ */ (0, u.jsx)("p", { children: n }) : null] });
 }
 // src/product/components/sections/StakeholderSection.jsx
-function Ce() {
-	return /* @__PURE__ */ (0, u.jsx)(S, {
+function Te() {
+	return /* @__PURE__ */ (0, u.jsx)(oe, {
 		className: "pp-stakeholders",
 		tone: "dark",
 		scroll: "pinned",
@@ -11051,7 +11053,7 @@ function Ce() {
 				className: "pp-container",
 				children: [/* @__PURE__ */ (0, u.jsx)("div", {
 					className: "pp-section-heading",
-					children: /* @__PURE__ */ (0, u.jsx)(Se, {
+					children: /* @__PURE__ */ (0, u.jsx)(we, {
 						eyebrow: "Built for every stakeholder",
 						title: /* @__PURE__ */ (0, u.jsxs)(u.Fragment, { children: [
 							"One product.",
@@ -11063,7 +11065,7 @@ function Ce() {
 				}), /* @__PURE__ */ (0, u.jsx)("div", {
 					className: "pp-stakeholder-grid",
 					children: _.map((e, t) => {
-						let n = xe[t];
+						let n = Ce[t];
 						return /* @__PURE__ */ (0, u.jsxs)("article", {
 							className: "pp-stakeholder-card",
 							style: b({ "--i": t }),
@@ -11090,7 +11092,7 @@ function Ce() {
 	});
 }
 // src/product/components/illustrations/IndustryIcons.jsx
-function we() {
+function Ee() {
 	return /* @__PURE__ */ (0, u.jsx)("svg", {
 		className: "pp-industry-icon-svg pp-industry-icon-svg-1",
 		viewBox: "0 0 180 300",
@@ -11111,7 +11113,7 @@ function we() {
 		})
 	});
 }
-function Te() {
+function De() {
 	return /* @__PURE__ */ (0, u.jsx)("svg", {
 		className: "pp-industry-icon-svg pp-industry-icon-svg-2",
 		viewBox: "0 0 180 300",
@@ -11153,7 +11155,7 @@ function Te() {
 		})
 	});
 }
-function Ee() {
+function C() {
 	return /* @__PURE__ */ (0, u.jsx)("svg", {
 		className: "pp-industry-icon-svg pp-industry-icon-svg-3",
 		viewBox: "0 0 180 300",
@@ -11177,7 +11179,7 @@ function Ee() {
 		})
 	});
 }
-function De() {
+function w() {
 	return /* @__PURE__ */ (0, u.jsx)("svg", {
 		className: "pp-industry-icon-svg pp-industry-icon-svg-4",
 		viewBox: "0 0 180 300",
@@ -11237,14 +11239,14 @@ function De() {
 		})
 	});
 }
-var C = [
-	we,
-	Te,
+var Oe = [
 	Ee,
-	De
-], w = i();
-function Oe({ index: e, name: t, video: n, children: r }) {
-	let i = (0, w.useRef)(null), a = (0, w.useRef)("mouse"), o = (0, w.useRef)(0), [s, c] = (0, w.useState)(!1), l = () => {
+	De,
+	C,
+	w
+], ke = i();
+function Ae({ index: e, name: t, video: n, children: r }) {
+	let i = (0, ke.useRef)(null), a = (0, ke.useRef)("mouse"), o = (0, ke.useRef)(0), [s, c] = (0, ke.useState)(!1), l = () => {
 		let e = i.current;
 		e && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && (window.clearTimeout(o.current), c(!0), e.play().catch(() => c(!1)));
 	}, d = () => {
@@ -11295,8 +11297,8 @@ function Oe({ index: e, name: t, video: n, children: r }) {
 	});
 }
 // src/product/components/sections/IndustriesSection.jsx
-function ke() {
-	return /* @__PURE__ */ (0, u.jsx)(S, {
+function je() {
+	return /* @__PURE__ */ (0, u.jsx)(oe, {
 		className: "pp-industries",
 		tone: "light",
 		scroll: "pinned",
@@ -11313,7 +11315,7 @@ function ke() {
 						}),
 						/* @__PURE__ */ (0, u.jsx)("h2", { children: "Built for teams that run shifts across many sites." }),
 						/* @__PURE__ */ (0, u.jsx)("p", { children: "Proven value in distributed workforces where attendance directly impacts payroll." }),
-						/* @__PURE__ */ (0, u.jsx)(ie, {
+						/* @__PURE__ */ (0, u.jsx)(ae, {
 							href: "#pilot",
 							secondary: !0,
 							splitHover: !0,
@@ -11323,8 +11325,8 @@ function ke() {
 				}), /* @__PURE__ */ (0, u.jsx)("div", {
 					className: "pp-industry-list",
 					children: v.map((e, t) => {
-						let n = C[t];
-						return /* @__PURE__ */ (0, u.jsx)(Oe, {
+						let n = Oe[t];
+						return /* @__PURE__ */ (0, u.jsx)(Ae, {
 							index: t,
 							name: e.name,
 							video: e.video,
@@ -11337,18 +11339,18 @@ function ke() {
 	});
 }
 // src/product/components/ui/ScrollEngine.jsx
-var Ae = .78, je = .9, T = .12, E = .2;
-function Me() {
-	return (0, w.useEffect)(() => {
+var T = .78, E = .9, Me = .12, Ne = .2;
+function Pe() {
+	return (0, ke.useEffect)(() => {
 		let e = window.matchMedia("(prefers-reduced-motion: reduce)"), t = window.matchMedia("(max-width: 1000px)"), n = 0, r = () => {
 			n = 0;
 			let r = Array.from(document.querySelectorAll("[data-scroll]")), i = document.querySelector(".pp-roi[data-scroll]"), a = Array.from(document.querySelectorAll(".pp-roi [data-roi-type-card]")), o = window.innerHeight, s = 0;
 			for (let t of r) {
-				let n = t.getBoundingClientRect(), r = ne(t.dataset.scroll === "pinned" ? "pinned" : "section", n.top, n.height, o, t.offsetHeight), a = e.matches ? +(r > 0) : te(r), c = Number(t.dataset.phases ?? 1), l = t === i, u = l ? Ae : je, d = l && e.matches ? +(r >= 1) : te((a - u) / (1 - u));
+				let n = t.getBoundingClientRect(), r = ne(t.dataset.scroll === "pinned" ? "pinned" : "section", n.top, n.height, o, t.offsetHeight), a = e.matches ? +(r > 0) : te(r), c = Number(t.dataset.phases ?? 1), l = t === i, u = l ? T : E, d = l && e.matches ? +(r >= 1) : te((a - u) / (1 - u));
 				t.style.setProperty("--progress", a.toFixed(4)), t.style.setProperty("--exit", `${(d * 100).toFixed(2)}%`), l && (s = a, t.style.setProperty("--roi-exit", d.toFixed(4))), t.dataset.phase = String(Math.min(c - 1, Math.floor(a * c))), t.dataset.visible = String(n.bottom > 0 && n.top < o);
 			}
 			a.forEach((n, r) => {
-				let i = e.matches || t.matches ? 1 : te((s - r * T) / E);
+				let i = e.matches || t.matches ? 1 : te((s - r * Me) / Ne);
 				n.querySelectorAll("[data-roi-type-text]").forEach((e) => {
 					let t = e.dataset.roiTypeText ?? "", n = Number(e.dataset.roiTypeDelay ?? 0), r = te((i - n) / (1 - n)), a = e.querySelector("[data-roi-type-value]");
 					a && (a.textContent = t.slice(0, Math.floor(t.length * r))), e.dataset.writing = String(r > 0 && r < 1);
@@ -11363,13 +11365,13 @@ function Me() {
 	}, []), null;
 }
 // src/product/components/ui/MobileReveal.jsx
-var Ne = ".pp-record, .pp-clean-record, .pp-stakeholder-card, .pp-metric-card, .pp-pilot-step, .pp-workflow-card", Pe = 90;
-function Fe() {
-	return (0, w.useEffect)(() => {
+var Fe = ".pp-record, .pp-clean-record, .pp-stakeholder-card, .pp-metric-card, .pp-pilot-step, .pp-workflow-card", Ie = 90;
+function Le() {
+	return (0, ke.useEffect)(() => {
 		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 		let e = document.querySelector(".pp-root");
 		if (!e) return;
-		let t = Array.from(document.querySelectorAll(Ne));
+		let t = Array.from(document.querySelectorAll(Fe));
 		if (!t.length) return;
 		let n = new IntersectionObserver((e) => {
 			for (let t of e) {
@@ -11379,8 +11381,8 @@ function Fe() {
 					continue;
 				}
 				if (t.intersectionRatio < .18 || e.hasAttribute("data-in")) continue;
-				let n = Array.from(e.parentElement?.children ?? []).filter((e) => e.matches(Ne));
-				e.style.setProperty("--reveal-delay", `${Math.max(0, n.indexOf(e)) * Pe}ms`), e.setAttribute("data-in", "");
+				let n = Array.from(e.parentElement?.children ?? []).filter((e) => e.matches(Fe));
+				e.style.setProperty("--reveal-delay", `${Math.max(0, n.indexOf(e)) * Ie}ms`), e.setAttribute("data-in", "");
 			}
 		}, {
 			threshold: [0, .18],
@@ -11392,28 +11394,28 @@ function Fe() {
 	}, []), null;
 }
 // src/legacy-home/mount.jsx
-function Ie({ part: e }) {
+function Re({ part: e }) {
 	return /* @__PURE__ */ (0, u.jsxs)("div", {
 		className: "pp-root",
 		children: [
 			/* @__PURE__ */ (0, u.jsx)("main", {
 				id: `legacy-${e}`,
 				children: e === "top" ? /* @__PURE__ */ (0, u.jsxs)(u.Fragment, { children: [
-					/* @__PURE__ */ (0, u.jsx)(ae, {}),
+					/* @__PURE__ */ (0, u.jsx)(se, {}),
 					/* @__PURE__ */ (0, u.jsx)("div", {
 						className: "pp-scene-gap pp-scene-light",
 						"aria-hidden": "true"
 					}),
-					/* @__PURE__ */ (0, u.jsx)(ge, {})
-				] }) : /* @__PURE__ */ (0, u.jsxs)(u.Fragment, { children: [/* @__PURE__ */ (0, u.jsx)(Ce, {}), /* @__PURE__ */ (0, u.jsx)(ke, {})] })
+					/* @__PURE__ */ (0, u.jsx)(ve, {})
+				] }) : /* @__PURE__ */ (0, u.jsxs)(u.Fragment, { children: [/* @__PURE__ */ (0, u.jsx)(Te, {}), /* @__PURE__ */ (0, u.jsx)(je, {})] })
 			}),
-			e === "top" && /* @__PURE__ */ (0, u.jsx)(Me, {}),
-			/* @__PURE__ */ (0, u.jsx)(Fe, {})
+			e === "top" && /* @__PURE__ */ (0, u.jsx)(Pe, {}),
+			/* @__PURE__ */ (0, u.jsx)(Le, {})
 		]
 	});
 }
-function Le(e, t = "top") {
+function ze(e, t = "top") {
 	let n = (0, c.createRoot)(e);
-	return n.render(/* @__PURE__ */ (0, u.jsx)(Ie, { part: t })), () => n.unmount();
+	return n.render(/* @__PURE__ */ (0, u.jsx)(Re, { part: t })), () => n.unmount();
 }
-export { Le as mount };
+export { ze as mount };

@@ -13,8 +13,8 @@ export function Logo({ variant = "mark-with-name", compact = false }) {
         className={full ? "pp-logo-on-dark" : undefined}
         src={
           full
-            ? "/product/images/bubbl-logo.png"
-            : "/product/images/bubbl-mark.png"
+            ? `${import.meta.env.BASE_URL}product/images/bubbl-logo.png`
+            : `${import.meta.env.BASE_URL}product/images/bubbl-mark.png`
         }
         alt={full ? "Bubbl" : ""}
         width={full ? 762 : 204}
@@ -23,7 +23,7 @@ export function Logo({ variant = "mark-with-name", compact = false }) {
       {full && (
         <img
           className="pp-logo-on-light"
-          src="/product/images/bubbl-logo-dark.png"
+          src={`${import.meta.env.BASE_URL}product/images/bubbl-logo-dark.png`}
           alt=""
           width={762}
           height={191}
